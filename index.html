@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebGL Water</title>
+    <style>
+        body {
+            font: 13px/140% Arial, sans-serif;
+            background: url('imgs/bg.png') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        a { color: inherit; cursor: pointer; }
+        img { display: none; }
+        ul { padding: 0 0 0 20px; }
+        h1 { font: bold italic 30px/30px Georgia; text-align: center; }
+        h2 { font: bold italic 17px/17px Georgia; padding-top: 10px; }
+        small { display: block; font-size: 11px; line-height: 15px; }
+        canvas { 
+            position: absolute; 
+            top: 0; 
+            left: 150px; /* تحريك الـ canvas لليمين 100px */
+            background: transparent !important; 
+        }
+
+        #help {
+            display: none !important;
+        }
+
+        #loading {
+            display: none !important;
+        }
+
+        /* 📦 Character and speech bubble */
+        #character-container {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 0px; /* إزالة المسافة بين العناصر */
+            z-index: 10;
+        }
+
+        #speech-bubble {
+            width: 415px;
+            height: 180px;
+            background-image: url('imgs/bubble-speech.png');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+            padding: 45px 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-top: -105px; /* رفع الفقاعة لأعلى */
+            margin-left: -180px; /* تحريك الفقاعة لليسار لتتداخل مع الصورة */
+            z-index: 11; /* جعل الفقاعة فوق الصورة */
+        }
+
+        #character {
+            width: 450px;
+            height: 630px;
+            background-image: url('imgs/charachter.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+            z-index: 10;
+        }
+
+        @media (max-width: 600px) {
+            #speech-bubble {
+                width: 300px;
+                height: 130px;
+                font-size: 14px;
+                padding: 25px 40px;
+                margin-top: -100px; /* تعديل الرفع للشاشات الصغيرة */
+                margin-left: -40px; /* تعديل التحريك لليسار للشاشات الصغيرة */
+            }
+            #character {
+                width: 200px;
+                height: 300px;
+            }
+            #character-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Improvements for small screens */
+        @media (max-width: 768px) {
+            #character-container {
+                bottom: 15px;
+                left: 15px;
+            }
+        }
+         /* 📱 Laptops (تصغير الشخصية والفقاعة قليلاً) */
+        @media (max-width: 1600px) {
+            #character {
+                width: 15vw;
+                max-width: 270px;
+            }
+            #speech-bubble {
+                width: 17vw;
+                max-width: 250px;
+                font-size: 1vw;
+                margin-top: -15vh;
+                margin-left: -5vw;
+            }
+        }
+
+        /* 📱 الهواتف */
+        @media (max-width: 600px) {
+            #character-container {
+                flex-direction: column;
+                align-items: flex-start;
+                bottom: 15px;
+                left: 15px;
+            }
+            #character {
+                width: 160px;
+                height: 240px;
+            }
+            #speech-bubble {
+                width: 240px;
+                height: 110px;
+                font-size: 13px;
+                padding: 20px 30px;
+                margin-top: -80px;
+                margin-left: -40px;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div id="loading">Loading...</div>
+    <div id="help">
+        Click: add ripples<br>
+        Drag: move sphere<br>
+        Drag outside: rotate camera<br>
+        Space: pause<br>
+        G: toggle gravity<br>
+        L: lock light to camera
+    </div>
+
+    <div id="character-container">
+        <div id="character"></div>
+        <div id="speech-bubble">
+            Hello! Look at the amazing water effect
+        </div>
+    </div>
+
+    <!-- Cubemap textures -->
+    <img id="xneg" src="xneg.jpg">
+    <img id="xpos" src="xpos.jpg">
+    <img id="yneg" src="ypos.jpg">
+    <img id="ypos" src="ypos.jpg">
+    <img id="zneg" src="zneg.jpg">
+    <img id="zpos" src="zpos.jpg">
+    <img id="tiles" src="tiles.jpg">
+
+    <script src="OES_texture_float_linear-polyfill.js"></script>
+    <script src="lightgl.js"></script>
+    <script src="water.js"></script>
+    <script src="cubemap.js"></script>
+    <script src="renderer.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
